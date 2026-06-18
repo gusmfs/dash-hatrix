@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Users,
@@ -16,6 +16,7 @@ import {
   Server,
   Settings,
   Zap,
+  LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +39,12 @@ const NAV = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/login");
+  }
 
   return (
     <aside className="flex h-full w-56 flex-col border-r border-[--border] bg-[--card]">
@@ -85,7 +92,14 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-[--border] px-4 py-3">
+      <div className="border-t border-[--border] px-4 py-3 space-y-2">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-2 text-[11px] text-[--muted-foreground] hover:text-white transition-colors"
+        >
+          <LogOut className="h-3 w-3" />
+          Sair
+        </button>
         <p className="text-[11px] text-[--muted-foreground]">agent-hatrix · MVP</p>
       </div>
     </aside>
