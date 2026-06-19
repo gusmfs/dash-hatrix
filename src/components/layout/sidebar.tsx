@@ -50,10 +50,13 @@ export function Sidebar() {
     <aside className="flex h-full w-56 flex-col border-r border-[--border] bg-[--card]">
       {/* Logo */}
       <div className="flex h-14 items-center gap-2 border-b border-[--border] px-4">
-        <Zap className="h-5 w-5 text-orange-500" />
-        <span className="text-sm font-bold tracking-wider text-white">
-          HATRIX<span className="text-orange-500">.</span>DASH
-        </span>
+        <Zap className="h-5 w-5 shrink-0 text-orange-500" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hatrix-logo.png"
+          alt="HATRIX"
+          className="h-5 w-auto mix-blend-lighten"
+        />
       </div>
 
       {/* Navigation */}

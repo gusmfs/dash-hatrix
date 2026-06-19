@@ -1,7 +1,23 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout"];
+
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (!PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
+    const token = request.cookies.get("admin_session")?.value;
+    const validToken = process.env.ADMIN_SESSION_TOKEN;
+
+    if (!validToken || !token || token !== validToken) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   createServerClient(

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Zap, Lock } from "lucide-react";
+import Image from "next/image";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -34,11 +35,17 @@ export default function LoginPage() {
     <div className="flex min-h-full flex-col items-center justify-center bg-[--background] px-4">
       <div className="w-full max-w-sm space-y-8">
         <div className="flex flex-col items-center gap-3">
-          <div className="flex items-center gap-2">
-            <Zap className="h-6 w-6 text-orange-500" />
-            <span className="text-xl font-bold tracking-wider text-white">
-              HATRIX<span className="text-orange-500">.</span>DASH
-            </span>
+          <div className="flex items-center gap-3">
+            <Zap className="h-7 w-7 shrink-0 text-orange-500" />
+            <Image
+              src="/hatrix-logo.png"
+              alt="HATRIX"
+              width={180}
+              height={36}
+              className="mix-blend-lighten"
+              style={{ height: "36px", width: "auto" }}
+              priority
+            />
           </div>
           <p className="text-sm text-[--muted-foreground]">Acesso restrito a administradores</p>
         </div>
